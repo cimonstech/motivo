@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alt.FFF Intranet Scope</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+/* Layout idea: a sticky summary panel over three phase lists; each feature is a checkable card row. Styled to match thisismotivo.com. */
+@font-face{font-family:"ranade";src:url("/altnet-fonts/Ranade-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"ranade";src:url("/altnet-fonts/Ranade-Bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"din";src:url("/altnet-fonts/DINRegularAlternate.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"din";src:url("/altnet-fonts/DINBold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:swap}
+:root{--bg:#080808;--surface:#111110;--card:rgba(245,245,240,0.035);--ink:#F5F5F0;--body:rgba(245,245,240,0.86);--mute:rgba(245,245,240,0.56);--line:rgba(245,245,240,0.12);--line2:rgba(245,245,240,0.22);--red:#ED1C24;--display:"ranade",ui-sans-serif,system-ui,sans-serif;--font:"din",ui-sans-serif,system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:900px;margin:0 auto;padding:64px 16px 96px}
+h1{font:700 clamp(34px,7vw,54px)/1.04 var(--display);letter-spacing:-0.02em;margin:0 0 16px;text-wrap:balance}
+.lede{color:var(--body);font-size:17px;margin:0 0 36px;max-width:60ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tbar{height:34px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);font-size:11px;color:rgba(245,245,240,0.78);letter-spacing:0.02em}
+.mark{width:8px;height:8px;background:var(--red);flex:none}
+.bar{position:sticky;top:8px;z-index:5;margin-bottom:16px;box-shadow:0 16px 40px rgba(0,0,0,0.55)}
+.bar .in{padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px}
+.k{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:4px}
+.v{font:700 28px/1.15 var(--display);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.v small{font:400 13px var(--font);letter-spacing:0;color:var(--mute)}
+.gap.over{color:var(--red)}.gap.ok{color:var(--ink)}
+.meter{grid-column:1/-1;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink);width:0;transition:width .2s}
+.meter i.over{background:var(--red)}
+.tgt{display:flex;align-items:baseline;gap:6px}
+.tgt small{font-size:13px;color:var(--mute)}
+.tgt input{width:120px;font:700 28px/1.15 var(--display);letter-spacing:-0.02em;color:var(--ink);background:transparent;border:0;border-bottom:1px dashed var(--line2);font-variant-numeric:tabular-nums;padding:0;border-radius:0}
+.cnt{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+button{display:inline-flex;align-items:center;gap:0.9rem;min-height:3.1rem;font:600 14.4px/1 var(--font);padding:0.35rem 1.3rem;border-radius:999px;border:0.8px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s ease,border-color .2s ease}
+button.ico{padding:0.35rem 0.35rem 0.35rem 1.3rem}
+button:hover{background:rgba(245,245,240,0.06);border-color:rgba(245,245,240,0.45)}
+button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--ink)}
+button[aria-pressed="true"]:hover{background:#D4161D;border-color:#D4161D}
+.arw{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none;transition:transform .2s ease}
+.arw svg{width:14px;height:14px}
+button:hover .arw{transform:rotate(45deg)}
+button[aria-pressed="true"] .arw{background:var(--ink);color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+section{margin:0 0 40px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.ph h2{margin:0;font:700 24px/1.15 var(--display);letter-spacing:-0.02em}
+.ph span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:24px 1fr auto;gap:4px 14px;align-items:start;padding:16px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:border-color .2s ease,opacity .2s ease}
+.row:hover{border-color:var(--line2)}
+.row label{cursor:pointer}
+.row input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);cursor:pointer}
+.row input[type=checkbox]:disabled{cursor:default}
+.nm{font:700 17px/1.3 var(--display);letter-spacing:-0.02em;color:var(--ink)}
+.ds{color:var(--body);font-size:14px;max-width:62ch;margin-top:4px}
+.tag{display:inline-block;margin-left:8px;font:600 10px/1 var(--font);letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);border:0.8px solid var(--line2);padding:4px 8px;border-radius:999px;vertical-align:middle}
+.pr{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pv{font:700 17px/1.3 var(--display);letter-spacing:-0.01em}
+.row.off{opacity:0.5;background:transparent;border-style:dashed}
+.row.off .nm,.row.off .pv{text-decoration:line-through;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);max-width:70ch;margin:8px 0 0}
+.out h3{margin:0;padding:16px 16px 6px;font:700 18px/1.2 var(--display);letter-spacing:-0.02em}
+.out ul{margin:0;padding:0 16px 16px 34px;font-size:14px;color:var(--body)}
+.out li{margin:2px 0}
+.dep{margin-top:8px;font-size:13px;color:var(--ink)}.dep i{font-style:normal;color:var(--mute)}
+.msg{min-height:22px;margin:0 0 16px;font-size:14px;color:var(--ink)}
+.msg:not(:empty){border-left:2px solid var(--red);padding-left:12px}
+.foot{font-size:13px;line-height:1.6;color:var(--mute);margin-top:28px;max-width:70ch}
+@media (max-width:560px){.wrap{padding-top:40px}.lede{font-size:16px;margin-bottom:28px}.bar .in{grid-template-columns:1fr 1fr;gap:12px 14px}.v,.tgt input{font-size:22px}.tgt input{width:96px}.row{grid-template-columns:24px 1fr;padding:14px}.pr{grid-column:2;justify-content:flex-start}button{font-size:13.5px}}
+</style>
+<div class="wrap">
+<h1>Alt.FFF 2027 intranet: choose your scope</h1>
+<p class="lede">Every feature of the intranet and exhibitor portal, with its price in Ghana cedis. Untick what you do not need and the total updates.</p>
+
+<div class="panel bar" aria-live="polite">
+<div class="tbar"><span class="mark" aria-hidden="true"></span>summary.txt</div>
+<div class="in">
+<div><div class="k">Selected total</div><div class="v" id="tot">0 <small>GHS</small></div><div class="cnt" id="cnt"></div></div>
+<div><div class="k">Target</div><div class="tgt"><input id="tgt" type="number" min="0" step="500" value="25000" aria-label="Target budget in GHS"><small>GHS</small></div></div>
+<div><div class="k" id="gaplab">Difference</div><div class="v gap" id="gap">0</div></div>
+<div class="meter"><i id="meter"></i></div>
+</div>
+</div>
+<div class="presets">
+<button type="button" class="ico" id="pFull" aria-pressed="true">All features<span class="arw" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M6 4h6v6"/></svg></span></button>
+<button type="button" class="ico" id="pStart" aria-pressed="false">Starting point near 25,000<span class="arw" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M6 4h6v6"/></svg></span></button>
+<button type="button" class="ico" id="pCore" aria-pressed="false">Required foundation only<span class="arw" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M6 4h6v6"/></svg></span></button>
+<button type="button" id="pCopy">Copy summary</button>
+</div>
+<p class="msg" id="msg" role="status"></p>
+<div id="phases"></div>
+<section><div class="panel out"><div class="tbar"><span class="mark" aria-hidden="true"></span>taken-out.txt</div><h3>Taken out so far</h3><ul id="outl"></ul></div></section>
+<p class="foot">Prices are in GHS and exclude VAT and levies. Not included: running costs (file storage, SMS, a paid-tier database, email above the free tier). The full scope totals GHS 60,750, as in the proposal. The price of each feature is a proportional split of that total for discussion, not a separate quote. Some features need others. Turning one on adds what it needs, and turning one off takes out whatever depends on it, so no one is left with a feature that cannot work. The foundation features are locked because everything else depends on them.</p>
+</div>
+<script>
+const DATA={"phases": [{"n": 1, "title": "Phase 1: Foundation", "sub": "The core release", "total": 46320, "items": [{"id": "setup", "name": "Project setup and design system", "desc": "The base of the platform and its look, in Alt.FFF green and orange on white.", "price": 2400, "locked": true}, {"id": "signin", "name": "Sign-in and invitations", "desc": "Staff sign in with Google by invitation. Exhibitors sign in with email and password and reset their own. Includes sign-in, recovery and signed-out pages.", "price": 2750, "locked": true}, {"id": "roles", "name": "Roles, permissions and access rules", "desc": "Access by permission, not job title. Staff roles, extended-team access, a View as option, and rules so exhibitors can never reach staff data.", "price": 4130, "locked": true}, {"id": "editions", "name": "Editions", "desc": "A year switcher, opening a new edition with categories and the price list carried forward, and a read-only archive of past years.", "price": 1370, "locked": false}, {"id": "dash", "name": "Team dashboard", "desc": "My tasks, due and overdue items, pending reviews, announcements and recent activity. Management sees organisation-wide summaries.", "price": 1710, "locked": false}, {"id": "tasks", "name": "Projects, tasks and comments", "desc": "Projects with members, milestones and files. Tasks with priority, dates and assignment. Comments with replies and @mentions. A My tasks view for every role.", "price": 4120, "locked": false}, {"id": "ann", "name": "Announcements and notifications", "desc": "Notices to everyone or selected teams, pinned notices, optional acknowledgement. In-app and email notifications for assignments, reviews, mentions and invoices.", "price": 2400, "locked": false}, {"id": "members", "name": "Members and teams", "desc": "Invite, deactivate or delete members. Teams with team leads who manage their own members.", "price": 2060, "locked": false}, {"id": "portal", "name": "Exhibitor portal application", "desc": "Exhibitor dashboard showing application and payment status. Save and resume the application, accept terms, and see their own invoiced, paid and balance.", "price": 3770, "locked": false, "req": ["review"], "why": "Staff make the decisions (Under Review, Approved, Rejected) in the review screens, and the portal shows them.", "src": "PRD"}, {"id": "review", "name": "Exhibitor review, categories and directory", "desc": "Staff review and comment on applications. Business creates categories and places each exhibitor in one. A searchable, permission-controlled directory with filters.", "price": 2750, "locked": false, "req": ["portal", "tasks"], "why": "Staff review applications that arrive through the portal, and review comments use the same comments feature as Projects, tasks and comments.", "src": "Mine"}, {"id": "assets", "name": "Asset uploads", "desc": "Exhibitors upload PDFs, images and video up to 200 MB. Staff can upload on an exhibitor's behalf, the exhibitor accepts or rejects, and deleted files can be recovered.", "price": 3080, "locked": false, "req": ["portal", "review"], "why": "Exhibitors upload in the portal, and every file has its own review status and comments.", "src": "PRD"}, {"id": "finance", "name": "Invoices, payments and receipts", "desc": "Pro forma invoices in GHS from a price list, payments recorded by hand, numbered receipts, versioned terms and conditions, a finance summary and an accountant export.", "price": 4120, "locked": false, "req": ["portal", "review", "ann"], "why": "Invoices can only be made for Approved applications and appear on the exhibitor dashboard. Invoice and receipt notices use notifications.", "src": "PRD"}, {"id": "visitors", "name": "Visitor registrations list", "desc": "A read-only list of visitors for every year, searchable and exportable. The public form and ticketing stay as they are.", "price": 690, "locked": false}, {"id": "msg", "name": "Email and SMS to groups", "desc": "Write an email or SMS, choose recipients by group (the team, or exhibitors by category and status), preview, schedule, and see delivery history.", "price": 2060, "locked": false, "req": ["review"], "why": "Recipients are chosen by exhibitor category and status, which come from the review screens.", "src": "PRD"}, {"id": "subs", "name": "Speakers, partners, sponsors and supporters list", "desc": "Website form submissions appear in the intranet. Staff mark them Accepted and can send them to the person for final approval through a 7-day link.", "price": 1710, "locked": false}, {"id": "migrate", "name": "Migration of 2026 data", "desc": "2026 applicants and their files moved into the new structure and kept as history.", "price": 1710, "locked": false, "req": ["portal", "review", "editions"], "why": "2026 applicants are kept as history in an earlier edition and shown in the directory.", "src": "Mine"}, {"id": "test", "name": "Testing and security review", "desc": "Quality checks, accessibility and a review of access rules across every role.", "price": 3430, "locked": false}, {"id": "deploy", "name": "Deployment and handover", "desc": "Hosting, backups, monitoring, documentation and training.", "price": 2060, "locked": false}]}, {"n": 2, "title": "Phase 2: Coordination and review", "sub": "Builds on Phase 1", "total": 8710, "items": [{"id": "rev2", "name": "Review workflows", "desc": "Formal application and file review with revision history.", "price": 2190, "locked": false, "req": ["review"], "why": "Extends the Phase 1 review with formal steps and revision history.", "src": "Mine"}, {"id": "cal", "name": "Calendar, subtasks, dependencies and templates", "desc": "Calendar and board views, subtasks, task dependencies and project templates.", "price": 1860, "locked": false, "req": ["tasks"], "why": "Extra views and structure for tasks.", "src": "Mine"}, {"id": "remind", "name": "Reminder emails", "desc": "Scheduled reminders before key dates.", "price": 620, "locked": false, "req": ["ann", "editions"], "why": "Reminders use notifications and go out before each edition's key dates.", "src": "PRD"}, {"id": "drive", "name": "Drive and Calendar integration", "desc": "Deeper links with Google Drive and Google Calendar.", "price": 1860, "locked": false, "req": ["tasks"], "why": "Links Drive files and Calendar events to tasks and projects.", "src": "Mine"}, {"id": "search", "name": "Search, audit views and reports", "desc": "Search across tasks, people, exhibitors and comments, plus reports on overdue work, workload and pending approvals.", "price": 2180, "locked": false, "req": ["tasks", "review"], "why": "Searches tasks, comments and exhibitors, so those must exist.", "src": "Mine"}]}, {"n": 3, "title": "Phase 3: Advanced operations", "sub": "Automation", "total": 5720, "items": [{"id": "recur", "name": "Recurring workflows and account expiry", "desc": "Recurring tasks, and temporary accounts for volunteers and contractors that expire automatically.", "price": 3180, "locked": false, "req": ["tasks", "members"], "why": "Repeats tasks and expires temporary members' accounts.", "src": "Mine"}, {"id": "work", "name": "Workload reporting and escalation", "desc": "A workload report and rules that escalate overdue work.", "price": 2540, "locked": false, "req": ["tasks", "ann"], "why": "Reports on task workload and escalates overdue work through notifications.", "src": "Mine"}]}], "preset": ["setup", "signin", "roles", "portal", "review", "tasks", "test", "deploy"]};
+const state={},price={};
+let target=25000;
+let preset="all";
+const PRESET_BTN={all:"pFull",start:"pStart",core:"pCore"};
+function showPreset(){Object.keys(PRESET_BTN).forEach(k=>document.getElementById(PRESET_BTN[k]).setAttribute("aria-pressed",String(k===preset)))}
+const fmt=n=>Number(n).toLocaleString("en-GB");
+DATA.phases.forEach(p=>p.items.forEach(i=>{state[i.id]=true;price[i.id]=i.price}));
+const NM={};DATA.phases.forEach(p=>p.items.forEach(i=>NM[i.id]=i.name));const ITEM={};DATA.phases.forEach(p=>p.items.forEach(i=>ITEM[i.id]=i));
+function needs(id){const seen=new Set(),q=[id];while(q.length){const x=q.pop();(ITEM[x].req||[]).forEach(r=>{if(!seen.has(r)&&r!==id){seen.add(r);q.push(r)}})}return [...seen]}
+function dependents(id){return Object.keys(ITEM).filter(x=>x!==id&&needs(x).includes(id))}
+const root=document.getElementById("phases");
+DATA.phases.forEach(p=>{
+ const s=document.createElement("section");
+ s.innerHTML='<div class="ph"><h2>'+p.title+'</h2><span id="sub'+p.n+'"></span></div>'+
+ p.items.map(i=>'<div class="row" id="r_'+i.id+'"><input type="checkbox" id="c_'+i.id+'" '+(i.locked?'checked disabled':'checked')+'><label for="c_'+i.id+'"><div class="nm">'+i.name+(i.locked?'<span class="tag">Foundation</span>':'')+'</div><div class="ds">'+i.desc+'</div>'+(i.req?'<div class="dep">Needs: '+i.req.map(x=>NM[x]).join(", ")+'. <i>'+i.why+'</i></div>':'')+'</label><div class="pr"><span class="pv">'+fmt(i.price)+'</span></div></div>').join("")+
+ 
+ (p.n>1?'<p class="note">Needs the Phase 1 foundation.</p>':'');
+ root.appendChild(s);
+});
+function calc(){
+ let tot=0;const off=[];
+ DATA.phases.forEach(p=>{let sub=0,n=0;
+  p.items.forEach(i=>{const on=state[i.id];document.getElementById("r_"+i.id).classList.toggle("off",!on);
+   if(on){sub+=+price[i.id]||0;n++}else off.push(i.name+" ("+fmt(price[i.id])+")")});
+  document.getElementById("sub"+p.n).textContent=n+" of "+p.items.length+" features, "+fmt(sub)+" GHS";tot+=sub});
+ document.getElementById("tot").innerHTML=fmt(tot)+" <small>GHS</small>";
+ document.getElementById("cnt").textContent=Object.values(state).filter(Boolean).length+" of "+Object.keys(state).length+" features selected";
+ const d=tot-target,g=document.getElementById("gap");
+ g.textContent=(d>0?"+":d<0?"-":"")+fmt(Math.abs(d))+" GHS";
+ g.className="v gap "+(d>0?"over":"ok");
+ document.getElementById("gaplab").textContent=d>0?"Over target by":d<0?"Under target by":"On target";
+ const m=document.getElementById("meter");m.style.width=Math.min(100,target?tot/target*100:0)+"%";m.className=d>0?"over":"";
+ document.getElementById("outl").innerHTML=off.length?off.map(x=>"<li>"+x+"</li>").join(""):"<li>Nothing. All features are included.</li>";
+ return tot;
+}
+function setAll(fn){DATA.phases.forEach(p=>p.items.forEach(i=>{state[i.id]=i.locked?true:fn(i);document.getElementById("c_"+i.id).checked=state[i.id]}));calc()}
+DATA.phases.forEach(p=>p.items.forEach(i=>{
+ document.getElementById("c_"+i.id).addEventListener("change",e=>{
+  const on=e.target.checked,msg=document.getElementById("msg");state[i.id]=on;let ch=[];
+  if(on){ch=needs(i.id).filter(x=>!state[x]);ch.forEach(x=>state[x]=true);msg.textContent=ch.length?"Added because "+i.name+" needs them: "+ch.map(x=>NM[x]).join(", ")+".":""}
+  else{ch=dependents(i.id).filter(x=>state[x]&&!ITEM[x].locked);ch.forEach(x=>state[x]=false);msg.textContent=ch.length?"Also taken out because they need "+i.name+": "+ch.map(x=>NM[x]).join(", ")+".":""}
+  ch.forEach(x=>{document.getElementById("c_"+x).checked=state[x]});preset="custom";showPreset();calc()});
+}));
+document.getElementById("tgt").addEventListener("input",e=>{target=+e.target.value||0;calc()});
+const clr=()=>{document.getElementById("msg").textContent=""};
+document.getElementById("pFull").onclick=()=>{clr();preset="all";showPreset();setAll(()=>true)};
+document.getElementById("pCore").onclick=()=>{clr();preset="core";showPreset();setAll(()=>false)};
+document.getElementById("pStart").onclick=()=>{clr();preset="start";showPreset();setAll(i=>DATA.preset.includes(i.id))};
+document.getElementById("pCopy").onclick=()=>{
+ const lines=["Alt.FFF 2027 intranet scope (GHS)"];let tot=0;
+ DATA.phases.forEach(p=>p.items.forEach(i=>{if(state[i.id]){lines.push("- "+i.name+": "+fmt(price[i.id]));tot+=+price[i.id]||0}}));
+ lines.push("Total: "+fmt(tot));
+ const t=lines.join("\n"),b=document.getElementById("pCopy");
+ try{navigator.clipboard.writeText(t).then(()=>{b.textContent="Copied"},()=>{b.textContent="Copy blocked"})}catch(e){b.textContent="Copy blocked"}
+ setTimeout(()=>{b.textContent="Copy summary"},1800);
+};
+showPreset();
+calc();
+</script>
+</body>
+</html>

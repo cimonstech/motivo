@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      { source: "/altnet", destination: "/altnet.html" },
+    ];
+  },
   // Avoid webpack cache corruption on Windows (ENOENT on .pack.gz)
   webpack: (config, { dev }) => {
     if (dev) config.cache = false;
